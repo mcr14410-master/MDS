@@ -12,7 +12,7 @@ import { DEFAULT_PROFILE } from './profile.js';
 const stripNumber = (name) => name.replace(/^\d+[_\s-]*/, '');
 const ext = (name) => (name.includes('.') ? name.split('.').pop().toLowerCase() : '');
 const isPrg = (name) => /\.prg$/i.test(name);
-const isTemplate = (name) => /\.(xlsx|layout\.xml)$/i.test(name);
+const isTemplate = (name) => /\.(xls[xm]|layout\.xml)$/i.test(name);
 const findRule = (rules, folderName) => rules.find(r => r.match.test(stripNumber(folderName))) || null;
 
 const REVISION_TOKEN = /^(?:rev\.?|idx|index)?([A-Za-z0-9-]{1,2})$/i;

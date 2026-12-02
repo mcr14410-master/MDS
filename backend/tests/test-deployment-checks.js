@@ -63,6 +63,9 @@ test('Vorlage: doppelt in der Bereitstellung oder schon auf dem Gerät (ohne Gro
   const onDevice = templateConflicts([{ program_number: 'M1', filename: 'A.xlsx' }],
     [{ program_number: 'M9', part_number: 'TEIL-0002', op_number: 'OP30', filename: 'A.XLSX' }]);
   assert.match(onDevice[0], /schon bereitgestellt \(M9, TEIL-0002 OP30\)/);
+  // A.xlsx und A.xlsm: PC-DMIS findet die Vorlage über den Namen ohne Endung
+  assert.equal(templateConflicts([{ program_number: 'M1', filename: 'A.xlsm' }], [{ program_number: 'M9', filename: 'A.xlsx' }]).length, 1);
+  assert.deepEqual(templateConflicts([{ program_number: 'M1', filename: 'A.xlsm' }], [{ program_number: 'M9', filename: 'B.xlsx' }]), []);
 });
 
 test('Ordner: doppelt oder auf dem Gerät belegt', () => {

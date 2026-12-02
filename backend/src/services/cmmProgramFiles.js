@@ -22,7 +22,7 @@ const ROLE_LABELS = {
   main: 'Messprogramm (.prg)',
   cad: 'CAD-Datei (.cad)',
   drawing: 'Prüfzeichnung (.pdf)',
-  report_xlsx: 'Excel-Protokollvorlage (.xlsx)',
+  report_xlsx: 'Excel-Protokollvorlage (.xlsx/.xlsm)',
   report_layout: 'Vorlagen-Layout (.layout.xml)',
   other: 'Mini-Routinen (.MiniRoutines.xml)',
   calibration: 'Kalibrierprogramm (.prg)',
@@ -81,7 +81,8 @@ function classifyByName(name) {
   if (lower.endsWith('.prg.corrupt')) return { kind: 'corrupt' };
   if (lower.endsWith('.miniroutines.xml')) return { kind: 'miniroutines' };
   if (lower.endsWith('.layout.xml')) return { kind: 'file', role: 'report_layout', target: 'template_dir' };
-  if (lower.endsWith('.xlsx')) return { kind: 'file', role: 'report_xlsx', target: 'template_dir' };
+  // .xlsm: Vorlage mit Makros, PC-DMIS nutzt sie wie eine .xlsx
+  if (lower.endsWith('.xlsx') || lower.endsWith('.xlsm')) return { kind: 'file', role: 'report_xlsx', target: 'template_dir' };
   if (lower.endsWith('.prg')) return { kind: 'file', role: 'main', target: 'program_dir' };
   if (lower.endsWith('.cad')) return { kind: 'file', role: 'cad', target: 'program_dir' };
   if (lower.endsWith('.pdf')) return { kind: 'file', role: 'drawing', target: 'program_dir' };
@@ -106,11 +107,11 @@ function hasCustomMiniRoutines(xml) {
   return Boolean(markSets && markSets[1].trim());
 }
 
-/** Basisname der Excel-Vorlage (ohne .xlsx bzw. .layout.xml) – so steht er im .prg */
+/** Basisname der Excel-Vorlage (ohne .xlsx/.xlsm bzw. .layout.xml) – so steht er im .prg */
 function templateBaseName(name) {
   const lower = name.toLowerCase();
   if (lower.endsWith('.layout.xml')) return name.slice(0, -'.layout.xml'.length);
-  if (lower.endsWith('.xlsx')) return name.slice(0, -'.xlsx'.length);
+  if (lower.endsWith('.xlsx') || lower.endsWith('.xlsm')) return name.slice(0, -'.xlsx'.length);
   return null;
 }
 
@@ -258,14 +259,14 @@ function planRevision({ uploaded: allUploaded, previous, remove = [], excelRepor
   let templateName = null;
   if (xlsx || layout) {
     if (!xlsx || !layout) {
-      errors.push('Excel-Vorlage unvollständig: .xlsx und .layout.xml gehören zusammen (ohne .layout.xml entsteht ein Protokoll ohne Messwerte)');
+      errors.push('Excel-Vorlage unvollständig: .xlsx bzw. .xlsm und .layout.xml gehören zusammen (ohne .layout.xml entsteht ein Protokoll ohne Messwerte)');
     } else if (key(templateBaseName(xlsx.name)) !== key(templateBaseName(layout.name))) {
       errors.push(`Excel-Vorlage: ${xlsx.name} und ${layout.name} haben nicht denselben Namen`);
     } else {
       templateName = templateBaseName(xlsx.name);
     }
   } else if (excelReport === true) {
-    errors.push('Excel-Protokoll eingeschaltet, aber keine Vorlage (.xlsx + .layout.xml)');
+    errors.push('Excel-Protokoll eingeschaltet, aber keine Vorlage (.xlsx oder .xlsm + .layout.xml)');
   }
 
   const calibrationFile = files.find(f => f.role === 'calibration');

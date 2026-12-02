@@ -68,7 +68,7 @@ const parseFlag = (value) => {
  */
 const UNKNOWN_REASON = {
   program: 'Dateityp wird nicht versioniert (nur .prg, .cad, .pdf, .MiniRoutines.xml, .p2x, Vorschaubild .jpg/.png)',
-  template: 'Excel-Vorlage besteht nur aus .xlsx und .layout.xml',
+  template: 'Excel-Vorlage besteht nur aus .xlsx bzw. .xlsm und .layout.xml',
   calibration: 'Beim Kalibrierprogramm zählt nur die .prg – nicht übernommen',
 };
 
@@ -153,10 +153,10 @@ async function findTemplateConflict(db, templateName, programId) {
      LEFT JOIN operations o ON o.id = p.operation_id
      LEFT JOIN parts pt ON pt.id = o.part_id
      WHERE f.role = 'report_xlsx'
-       AND lower(f.filename) = lower($1)
+       AND lower(f.filename) IN (lower($1::text || '.xlsx'), lower($1::text || '.xlsm'))
        AND ($2::int IS NULL OR p.id <> $2)
      LIMIT 1`,
-    [`${templateName}.xlsx`, programId || null]
+    [templateName, programId || null]
   );
   return result.rows[0] || null;
 }
