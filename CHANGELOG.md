@@ -15,6 +15,10 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 ## [Unreleased]
 
+---
+
+## [2.31.0] - 2026-12-02 - Excel-Vorlage als .xlsm
+
 ### Für Anwender
 - Die Excel-Protokollvorlage eines Messprogramms darf jetzt auch eine .xlsm sein, also eine Vorlage mit Makros. Wie bei der .xlsx gehört eine .layout.xml mit gleichem Namen dazu.
 
