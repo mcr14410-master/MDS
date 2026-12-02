@@ -170,6 +170,8 @@ er verwaltet nur Dateien, die er selbst abgelegt hat (Liste in `state.json`).
 **Regeln daraus**
 - **Upload im MDS:** Hat ein Programm eine Vorlage, müssen `.xlsx` **und** `.layout.xml` mit
   gleichem Basisnamen dabei sein – sonst **Fehler**, nicht Warnung. `.layout.xml` muss gültiges XML sein.
+  Statt `.xlsx` geht auch `.xlsm` (Vorlage mit Makros, seit 02.12.2026). Sie gilt als dieselbe Vorlage, deshalb
+  kollidieren `NAME.xlsx` und `NAME.xlsm` beim Namensvergleich und auf dem Gerät.
 - **Bereitstellen:** erst die Vorlage (`.layout.xml`, dann `.xlsx`) ins Vorlagenverzeichnis, danach
   `.prg`/`.cad` – damit kein Programm geöffnet wird, solange das Layout fehlt.
 - **Abschließen:** umgekehrt; nie die `.layout.xml` entfernen, solange die `.xlsx` noch liegt.

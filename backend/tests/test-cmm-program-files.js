@@ -22,7 +22,7 @@ function test(name, fn) {
 }
 
 // Upload-Bereich wie im Formular: Excel-Vorlage im eigenen Bereich, sonst Messprogramm
-const f = (name, area = /\.(xlsx|layout\.xml)$/i.test(name) ? 'template' : 'program') =>
+const f = (name, area = /\.(xls[xm]|layout\.xml)$/i.test(name) ? 'template' : 'program') =>
   ({ name, hash: 'h-' + name, ...classifyFile(name, area) });
 const cal = (name) => f(name, 'calibration');
 const GROUP = [
@@ -392,6 +392,24 @@ test('Neue Version: nur Vorschaubild hochgeladen, Name passt zur .prg der Vorver
   const plan = planRevision({ uploaded: [f('TEIL-0001_OP30.jpg')], previous });
   assert.deepEqual(plan.errors, []);
   assert.equal(plan.files.find(x => x.name === 'TEIL-0001_OP30.jpg').status, 'new');
+});
+
+test('Excel-Vorlage mit Makros (.xlsm) zählt wie .xlsx', () => {
+  assert.deepEqual(classifyFile('KD00000_TEIL-0001_C.XLSM', 'template'), { kind: 'file', role: 'report_xlsx', target: 'template_dir' });
+  assert.equal(classifyFile('a.xlsm').kind, 'ignored'); // nur im Vorlagen-Bereich
+  assert.equal(templateBaseName('KD00000_TEIL-0001_C.xlsm'), 'KD00000_TEIL-0001_C');
+  assert.equal(roleLabel('report_xlsx'), 'Excel-Protokollvorlage (.xlsx/.xlsm)');
+  const plan = planRevision({
+    uploaded: [f('TEIL-0001_OP30.prg'), f('KD00000_TEIL-0001_C.xlsm'), f('KD00000_TEIL-0001_C.layout.xml')],
+    previous: null,
+  });
+  assert.deepEqual(plan.errors, []);
+  assert.equal(plan.templateName, 'KD00000_TEIL-0001_C');
+  // neue Version: .xlsm ersetzt die bisherige .xlsx
+  const next = planRevision({ uploaded: [f('KD00000_TEIL-0001_C.xlsm')], previous: GROUP });
+  assert.deepEqual(next.errors, []);
+  assert.ok(next.files.some(x => x.name === 'KD00000_TEIL-0001_C.xlsm'));
+  assert.equal(next.files.some(x => x.name === 'KD00000_TEIL-0001_C.xlsx'), false);
 });
 
 console.log(`\n${passed} Tests bestanden`);

@@ -15,6 +15,12 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 ## [Unreleased]
 
+### Für Anwender
+- Die Excel-Protokollvorlage eines Messprogramms darf jetzt auch eine .xlsm sein, also eine Vorlage mit Makros. Wie bei der .xlsx gehört eine .layout.xml mit gleichem Namen dazu.
+
+### Changed
+- Messprogramme: `.xlsm` zählt im Bereich „Excel-Protokoll“ wie `.xlsx` (Rolle `report_xlsx`, `cmmProgramFiles.js`), auch beim Altbestand-Import. Namensprüfung der Vorlage (`findTemplateConflict`) und Vorlagen-Konflikt beim Bereitstellen (`deploymentChecks.templateConflicts`) vergleichen den Basisnamen, `NAME.xlsx` und `NAME.xlsm` gelten als dieselbe Vorlage. Keine Migration, keine Agent-Änderung (Agent arbeitet nach Rolle)
+
 ---
 
 ## [2.30.0] - 2026-11-19 - Messprogramme zur Bereitstellung hinzufügen

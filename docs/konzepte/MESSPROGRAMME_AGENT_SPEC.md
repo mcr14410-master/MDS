@@ -12,7 +12,7 @@ ist, gilt die Spec. SQL ist Entwurf für die Migrationen, Feldnamen sind verbind
 
 Ein Messtechniker klickt im MDS „Bereitstellen“. Kurz danach liegen auf dem Mess-PC:
 - **Programmordner:** `.prg`, `.cad` und Prüfzeichnung, im Unterordner `Kalibrierung\` das Kalibrierprogramm,
-- **Vorlagenverzeichnis:** `.xlsx` und `.layout.xml`.
+- **Vorlagenverzeichnis:** `.xlsx` (oder `.xlsm`) und `.layout.xml`.
 
 Er misst wochenlang lokal. Wenn er auf „Fertig“ klickt, räumt der Agent alles wieder weg.
 

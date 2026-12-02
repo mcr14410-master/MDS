@@ -7,7 +7,11 @@
 
 const OPEN_STATUSES = ['requested', 'active', 'closing'];
 
+const { templateBaseName } = require('./cmmProgramFiles');
+
 const key = (s) => String(s).toLowerCase();
+// Vorlagen nach Basisname vergleichen: PC-DMIS findet sie über den Namen ohne Endung, A.xlsx und A.xlsm kollidieren
+const templateKey = (filename) => key(templateBaseName(filename) ?? filename);
 
 /**
  * Welche Messprogramme des Arbeitsgangs werden bereitgestellt?
@@ -61,18 +65,18 @@ const where = (e) => [e.part_number, e.op_number].filter(Boolean).join(' ');
 
 /**
  * Excel-Vorlagen liegen auf dem Gerät alle in einem Verzeichnis → Name je Gerät eindeutig.
- * @param {Array} candidates  [{ program_number, filename }] .xlsx der neuen Bereitstellung
- * @param {Array} existing    [{ program_number, part_number, op_number, filename }] .xlsx offener Bereitstellungen
+ * @param {Array} candidates  [{ program_number, filename }] .xlsx/.xlsm der neuen Bereitstellung
+ * @param {Array} existing    [{ program_number, part_number, op_number, filename }] .xlsx/.xlsm offener Bereitstellungen
  */
 function templateConflicts(candidates, existing) {
   const errors = [];
   const seen = new Map();
   for (const c of candidates) {
-    const other = seen.get(key(c.filename));
+    const other = seen.get(templateKey(c.filename));
     if (other) errors.push(`Excel-Vorlage ${c.filename} gehört zu ${other} und ${c.program_number} – auf dem Gerät liegen alle Vorlagen in einem Verzeichnis`);
-    else seen.set(key(c.filename), c.program_number);
+    else seen.set(templateKey(c.filename), c.program_number);
 
-    const e = existing.find(x => key(x.filename) === key(c.filename));
+    const e = existing.find(x => templateKey(x.filename) === templateKey(c.filename));
     if (e) errors.push(`Excel-Vorlage ${c.filename} ist auf diesem Gerät schon bereitgestellt (${e.program_number}, ${where(e)})`);
   }
   return errors;

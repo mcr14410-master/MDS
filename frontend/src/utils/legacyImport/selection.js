@@ -221,7 +221,7 @@ export function withSelection(parsed, selection = {}, opDefaults = {}) {
   if (units.length === 0 && parsed.units.length > 0) errors.push('Kein Messprogramm ausgewählt');
   parsed.units.filter((u) => unitSelected(u.path, selection)).forEach((u) => errors.push(...(u.errors || [])));
   // Excel-Vorlage: ein Name darf im MDS nur an einem Messprogramm hängen, ein Programm hat höchstens eine
-  const baseOf = (item) => baseName(item).replace(/\.(xlsx|layout\.xml)$/i, '');
+  const baseOf = (item) => baseName(item).replace(/\.(xls[xm]|layout\.xml)$/i, '');
   const owners = new Map();
   units.forEach((u) => {
     const bases = [...new Set(u.files.template.map(baseOf))];

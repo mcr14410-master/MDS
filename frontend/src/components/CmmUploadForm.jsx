@@ -333,13 +333,13 @@ export default function CmmUploadForm({ operationId, program, onClose, onSuccess
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <OptionArea
               title="Excel-Protokoll"
-              description="Vorlage aus .xlsx und .layout.xml – ohne .layout.xml entsteht ein Protokoll ohne Messwerte. Zielort: PC-DMIS-Vorlagenverzeichnis."
+              description="Vorlage aus .xlsx (oder .xlsm mit Makros) und .layout.xml – ohne .layout.xml entsteht ein Protokoll ohne Messwerte. Zielort: PC-DMIS-Vorlagenverzeichnis."
               checked={excelReport}
               onChange={(on) => toggleOption('template', setExcelReport, on)}
               files={areaFiles.template}
               onItems={(items) => addItems('template', items)}
               onClear={() => clearArea('template')}
-              dropHint=".xlsx + .layout.xml"
+              dropHint=".xlsx bzw. .xlsm + .layout.xml"
               keepHint={hadExcel ? 'Leer lassen = bisherige Vorlage übernehmen' : null}
               removeHint={hadExcel && !excelReport ? 'Die Vorlage wird in der neuen Version entfernt.' : null}
             />

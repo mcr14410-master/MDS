@@ -26,8 +26,8 @@ export default function FileSelection({ program, selection, onChange, relPath, o
     return CHOICE_LABELS[c];
   };
 
-  // Excel-Vorlage: .xlsx und .layout.xml gleichen Namens im selben Ordner gehören zusammen
-  const templateBase = (filePath) => filePath.toLowerCase().replace(/\.(xlsx|layout\.xml)$/, '');
+  // Excel-Vorlage: .xlsx bzw. .xlsm und .layout.xml gleichen Namens im selben Ordner gehören zusammen
+  const templateBase = (filePath) => filePath.toLowerCase().replace(/\.(xls[xm]|layout\.xml)$/, '');
   const setChoice = (entry, choice) => {
     const choices = { ...(selection.choices || {}) };
     const targets = entry.group === 'template'
