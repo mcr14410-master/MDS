@@ -53,9 +53,11 @@ Hier Prüfpunkte sammeln, die beim nächsten Deploy zusätzlich anfallen (Migrat
 2. Weiteres freigegebenes Programm haken → „Hinzufügen“ → unter „Auf dem Mess-PC“ stehen beide Programme in einer Bereitstellung
 3. Am Mess-PC: Agent legt das neue Programm beim nächsten Abgleich ab, das erste bleibt unverändert; „Fertig“ räumt danach beide ab
 
-**2.31.0 – Excel-Protokollvorlage als .xlsm (#390).** Keine Migration, keine Agent-Änderung.
-1. Klicktest: Messprogramm (neu oder neue Version) mit `.xlsm` und `.layout.xml` gleichen Namens im Bereich „Excel-Protokoll“ hochladen → beide übernommen, Rolle „Excel-Protokollvorlage (.xlsx/.xlsm)“
-2. Bereitstellen → am Mess-PC liegen `.xlsm` und `.layout.xml` im Vorlagenverzeichnis, PC-DMIS erzeugt das Protokoll
+---
+
+## Erledigt: Release 2.31.0 (02.12.2026)
+
+Excel-Protokollvorlage als `.xlsm` (#390). Keine Migration, keine Agent-Änderung. Deploy grün, Tag `v2.31.0`. Klicktests (Upload `.xlsm` + `.layout.xml`, Bereitstellung am Mess-PC) grün.
 
 ---
 
