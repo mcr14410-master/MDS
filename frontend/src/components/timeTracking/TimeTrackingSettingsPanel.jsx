@@ -108,8 +108,8 @@ export default function TimeTrackingSettingsPanel() {
       sunday_minutes: model.sunday_minutes,
       break_threshold_minutes: model.break_threshold_minutes || 360,
       min_break_minutes: model.min_break_minutes || 30,
-      break_tolerance_minutes: model.break_tolerance_minutes || 5,
-      break_threshold_buffer_minutes: model.break_threshold_buffer_minutes || 30,
+      break_tolerance_minutes: model.break_tolerance_minutes ?? 5,
+      break_threshold_buffer_minutes: model.break_threshold_buffer_minutes ?? 30,
       is_default: model.is_default
     });
     setEditingModel(model);
@@ -357,7 +357,7 @@ export default function TimeTrackingSettingsPanel() {
                   </div>
                   <div>
                     <label className="block text-sm text-gray-600 dark:text-gray-400 mb-1">
-                      Soll+Puffer (Min)
+                      Puffer (Min)
                     </label>
                     <input
                       type="number"
@@ -366,7 +366,7 @@ export default function TimeTrackingSettingsPanel() {
                       className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg 
                                bg-white dark:bg-gray-800 text-gray-900 dark:text-white"
                     />
-                    <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">Pause erst prüfen wenn Brutto {">"} Soll + Puffer</p>
+                    <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">Pause erst prüfen wenn Brutto {">"} „Pause ab“ + Puffer</p>
                   </div>
                   <div>
                     <label className="block text-sm text-gray-600 dark:text-gray-400 mb-1">
@@ -457,7 +457,7 @@ export default function TimeTrackingSettingsPanel() {
                           <strong>Woche:</strong> {formatMinutes(model.weekly_minutes)} ({(model.weekly_minutes / 60).toFixed(1)}h)
                         </span>
                         <span className="text-gray-600 dark:text-gray-400">
-                          <strong>Pause:</strong> ab {(model.break_threshold_minutes / 60).toFixed(1)}h (Soll+{model.break_threshold_buffer_minutes || 30}min) → min. {model.min_break_minutes}min (±{model.break_tolerance_minutes || 0})
+                          <strong>Pause:</strong> ab {(model.break_threshold_minutes / 60).toFixed(1)}h (+{model.break_threshold_buffer_minutes ?? 30}min Puffer) → min. {model.min_break_minutes}min (±{model.break_tolerance_minutes ?? 0})
                         </span>
                         {model.user_count > 0 && (
                           <span className="flex items-center gap-1 text-gray-600 dark:text-gray-400">
