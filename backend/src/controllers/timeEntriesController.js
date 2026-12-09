@@ -1072,14 +1072,12 @@ async function computeDailySummary(userId, date, options = {}) {
   if (model) {
     const breakThreshold = model.break_threshold_minutes || 360;        // Default: 6h
     const minBreak = model.min_break_minutes || 30;                     // Default: 30 Min
-    const breakTolerance = model.break_tolerance_minutes || 5;          // Default: 5 Min
-    const breakBuffer = model.break_threshold_buffer_minutes || 30;     // Default: 30 Min
-    
-    // Pausenpflicht greift nur wenn BEIDE Bedingungen erfüllt:
-    // 1. Brutto > Schwellwert (z.B. 6h)
-    // 2. Brutto > Soll + Puffer (z.B. bei Freitag 6h Soll + 30 Min Puffer = 6:30h)
-    const pausePflicht = dayStats.gross_minutes > breakThreshold && 
-                         dayStats.gross_minutes > (targetMinutes + breakBuffer);
+    const breakTolerance = model.break_tolerance_minutes ?? 5;          // Default: 5 Min, 0 = keine Toleranz
+    const breakBuffer = model.break_threshold_buffer_minutes ?? 30;     // Default: 30 Min, 0 = kein Puffer
+
+    // Pausenpflicht ab „Pause ab“ + Puffer (z.B. 6h + 15 Min = 6:15h), unabhängig vom Soll –
+    // so wird ein Tag an jedem Wochentag gleich bewertet, auch ohne Soll (Samstag)
+    const pausePflicht = dayStats.gross_minutes > breakThreshold + breakBuffer;
     
     // Pause = gestempelte Pausen + Lücken zwischen Gehen und Kommen (ab 15 min)
     const pauseGesamt = dayStats.break_minutes + dayStats.gap_minutes;

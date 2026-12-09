@@ -324,7 +324,7 @@ const setRegion = (region) =>
   });
 
   console.log('Pausenprüfung: Lücke zwischen Gehen und Kommen zählt als Pause (ab 15 min, ArbZG § 4)');
-  // Fr 13.11.2026, Soll 6:00, Pausen-Einstellung wie im Betrieb: ab 6 h, Soll + 15 min Puffer, 30 min (−5 Toleranz)
+  // Fr 13.11.2026, Soll 6:00, Pausen-Einstellung wie im Betrieb: ab 6 h + 15 min Puffer, 30 min (−5 Toleranz)
   const pausenModell = await createModel('Test Pause Fr 6 h', [480, 480, 480, 480, 360, 0, 0]);
   await pool.query(`UPDATE time_models SET break_threshold_minutes = 360, break_threshold_buffer_minutes = 15,
                     min_break_minutes = 30, break_tolerance_minutes = 5 WHERE id = $1`, [pausenModell]);
@@ -369,7 +369,7 @@ const setRegion = (region) =>
   await test('07:07–13:09, 20:50–21:28 (6:02 am Stück, in der Toleranz) → keine Meldung', async () => {
     assert.deepEqual(await fehltTypen([['07:07', '13:09'], ['20:50', '21:28']]), []);
   });
-  await test('Fr 07:00–13:10 durchgehend (6:10, unter Soll + Puffer 6:15) → keine Meldung', async () => {
+  await test('Fr 07:00–13:10 durchgehend (6:10, unter „Pause ab“ + Puffer 6:15) → keine Meldung', async () => {
     assert.deepEqual(await fehltTypen([['07:00', '13:10']]), []);
   });
   await test('07:00–13:10, 13:40–14:00 (Tag 6:30, Pause 30 min, aber 6:10 am Stück) → zu lange ohne Pause', async () => {
@@ -384,6 +384,34 @@ const setRegion = (region) =>
       ($1, 'break_start', '2026-11-13 10:00'::timestamp AT TIME ZONE 'Europe/Berlin', 'test'),
       ($1, 'break_end',   '2026-11-13 10:30'::timestamp AT TIME ZONE 'Europe/Berlin', 'test')`, [u]));
     assert.deepEqual(t, []);
+  });
+
+  console.log('Pausenprüfung: Puffer gilt auf „Pause ab“, nicht auf das Soll (an jedem Tag ab 6:15)');
+  const fehltTypenAm = async (modelId, dateStr, blocks) => {
+    const u = await createUser('2026-11-01', modelId);
+    for (const [from, to] of blocks) await stamp(u, dateStr, from, to);
+    await recalc(u, dateStr);
+    const r = await pool.query(`SELECT missing_entry_types FROM time_daily_summary
+                                WHERE user_id = $1 AND date = $2`, [u, dateStr]);
+    return r.rows[0].missing_entry_types || [];
+  };
+  await test('Sa (kein Soll) 07:11–13:16 (6:05 am Stück) → keine Meldung', async () => {
+    assert.deepEqual(await fehltTypenAm(pausenModell, '2026-11-14', [['07:11', '13:16']]), []);
+  });
+  await test('Mo (Soll 8 h) 06:00–13:00 ohne Pause (7 h) → Pause zu kurz + zu lange ohne Pause', async () => {
+    assert.deepEqual(await fehltTypenAm(pausenModell, '2026-11-16', [['06:00', '13:00']]),
+      ['break_short', 'block_too_long']);
+  });
+  await test('Mo (Soll 8 h) 07:00–11:00, 11:20–15:34 (Tag 8:14, Pause 20 min) → Pause zu kurz', async () => {
+    assert.deepEqual(await fehltTypenAm(pausenModell, '2026-11-16', [['07:00', '11:00'], ['11:20', '15:34']]),
+      ['break_short']);
+  });
+  await test('Puffer 0 und Toleranz 0 werden als 0 gerechnet: Fr 07:00–13:03 → beide Meldungen', async () => {
+    const strengesModell = await createModel('Test Pause ohne Puffer', [480, 480, 480, 480, 360, 0, 0]);
+    await pool.query(`UPDATE time_models SET break_threshold_minutes = 360, break_threshold_buffer_minutes = 0,
+                      min_break_minutes = 30, break_tolerance_minutes = 0 WHERE id = $1`, [strengesModell]);
+    assert.deepEqual(await fehltTypenAm(strengesModell, '2026-11-13', [['07:00', '13:03']]),
+      ['break_short', 'block_too_long']);
   });
 
   await test('Terminal: Tagessoll heute aus dem Verlauf', async () => {

@@ -116,7 +116,7 @@ const create = async (req, res) => {
       name, description,
       monday_minutes, tuesday_minutes, wednesday_minutes, thursday_minutes,
       friday_minutes, saturday_minutes, sunday_minutes,
-      break_threshold_minutes || 360, min_break_minutes || 30, break_tolerance_minutes || 5, break_threshold_buffer_minutes || 30,
+      break_threshold_minutes || 360, min_break_minutes || 30, break_tolerance_minutes ?? 5, break_threshold_buffer_minutes ?? 30,
       core_time_start || null, core_time_end || null,
       flex_time_start || null, flex_time_end || null,
       is_default || false
