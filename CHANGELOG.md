@@ -15,6 +15,16 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 ## [Unreleased]
 
+### Für Anwender
+- Die Pausenprüfung in der Zeiterfassung greift jetzt an jedem Tag gleich: ab 6 Stunden plus Puffer (bei uns 6:15) braucht es die Mindestpause, und mehr als 6 Stunden am Stück werden gemeldet. Bisher wurde an vollen Tagen erst ab Soll plus Puffer geprüft, ein kurzer Tag ohne Pause blieb dann ohne Meldung. An einem Samstag ohne Soll half der Puffer dagegen gar nicht. Bereits berechnete Tage ändern sich nicht von selbst.
+
+### Fixed
+- Zeiterfassung: Die Pausenpflicht (`break_short`, `block_too_long`) greift ab „Pause ab“ + Puffer statt ab „Pause ab“ und Soll + Puffer (`computeDailySummary`). Vorher blieben Tage unter Soll + Puffer ungeprüft (Mo–Do bis 8:45 brutto), an Tagen ohne Soll wirkte der Puffer nicht. Abgleich mit Produktion seit 03/2026: 30 Tage bekämen eine Meldung, eine entfällt
+- Zeiterfassung: Puffer 0 und Toleranz 0 im Zeitmodell werden als 0 gerechnet statt als 30 bzw. 5 (`??` statt `||` in Tagesberechnung, Anlegen des Zeitmodells und Formular)
+
+### Changed
+- Zeitmodell-Formular: Feld „Soll+Puffer“ heißt „Puffer“, Hilfetext und Anzeige in der Liste angepasst
+
 ---
 
 ## [2.31.0] - 2026-12-02 - Excel-Vorlage als .xlsm
