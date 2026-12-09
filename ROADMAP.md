@@ -260,6 +260,17 @@ Wunsch Nutzer 08.11.2026
 - [ ] Druck- bzw. PDF-Export für Einrichteblätter (mit Fotos, Spannmitteln, freigegebenem Stand) und Prüfpläne – für Maschinen ohne Terminal
 - Ideen: vorhandene PDF-Erzeugung nutzen (`utils/pdfResponse.js`, Zeitnachweis); auf dem Ausdruck Stand, Freigabe und Datum, damit ein alter Ausdruck erkennbar ist
 
+### 📋 Zeiterfassung: Pausenmeldungen quittieren
+Wunsch Nutzer 10.12.2026 (nach Release 2.31.1, Pausenprüfung mit Puffer)
+Hintergrund: „Pause zu kurz“ und „Zu lange ohne Pause“ lassen sich nicht korrigieren – die Stempelzeiten stimmen, eine nachgetragene Pause wäre eine falsche Aufzeichnung. Solche Tage bleiben heute für immer in der Fehlbuchungs-Übersicht (`time_missing_entries` ohne Zeitgrenze). Pausen zu gewähren und durchzusetzen ist Pflicht des Arbeitgebers (ArbZG § 4, Bußgeld § 22); die Quittierung dokumentiert, dass kontrolliert und reagiert wurde.
+- [ ] Knopf „Zur Kenntnis genommen“ an Tagen mit `break_short` / `block_too_long` (Fehlbuchungs-Übersicht und Tagesansicht des Mitarbeiters), **Notiz Pflicht** (z. B. „Gespräch am …, Pausenzeit erklärt“), Recht `time_tracking.manage`
+- [ ] Gespeichert: wer, wann (`timestamptz`), Notiz und die quittierten Meldungstypen – eigene Tabelle statt Spalten, damit mehrfaches Quittieren als Verlauf erhalten bleibt; Eintrag im Audit-Log
+- [ ] Offene Liste zeigt einen Tag nur noch, solange eine nicht quittierte Meldung offen ist. Kommt nach einer Neuberechnung eine neue Meldung dazu, ist der Tag wieder offen
+- [ ] Echte Fehlbuchungen (`clock_out`, `break_end`, `no_entries`, „Automatisch abgeschlossen“) sind **nicht** quittierbar – die müssen korrigiert werden, sonst stimmen Saldo und Zeitnachweis nicht
+- [ ] Monatsübersicht und Zeitnachweis zeigen die Meldung weiter, mit Vermerk „quittiert (Name, Datum)“; Übersicht mit Filter „auch quittierte anzeigen“
+- [ ] Altbestand: einmalig Pausenmeldungen bis Datum X sammelweise quittieren, gemeinsame Pflicht-Notiz (z. B. „Altbestand vor Einführung der Quittierung“) – in Produktion ca. 200 Tage seit 03/2026
+- Bezug: Offene Fixes „Zeitmodell ändern rechnet alte Tage nicht neu“
+
 ### 📋 Ballooning: Zeichnung stempeln, Prüfplan, FAI, Messwerte
 Wunsch Nutzer 12.11.2026 – Spec: [docs/superpowers/specs/2026-11-12-ballooning-design.md](docs/superpowers/specs/2026-11-12-ballooning-design.md) (Entwurf zur Freigabe)
 - [ ] Stufe 1: Zeichnung stempeln (Ballons, Parser für Zeichnungsschreibweise, Entwurf/Freigabe der Nummern, Kundennummern, gestempeltes PDF, Merkmalsliste)
