@@ -15,6 +15,10 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 ## [Unreleased]
 
+---
+
+## [2.31.1] - 2026-12-09 - Pausenprüfung mit Puffer
+
 ### Für Anwender
 - Die Pausenprüfung in der Zeiterfassung greift jetzt an jedem Tag gleich: ab 6 Stunden plus Puffer (bei uns 6:15) braucht es die Mindestpause, und mehr als 6 Stunden am Stück werden gemeldet. Bisher wurde an vollen Tagen erst ab Soll plus Puffer geprüft, ein kurzer Tag ohne Pause blieb dann ohne Meldung. An einem Samstag ohne Soll half der Puffer dagegen gar nicht. Bereits berechnete Tage ändern sich nicht von selbst.
 

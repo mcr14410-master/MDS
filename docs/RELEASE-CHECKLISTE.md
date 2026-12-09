@@ -53,6 +53,13 @@ Hier Prüfpunkte sammeln, die beim nächsten Deploy zusätzlich anfallen (Migrat
 2. Weiteres freigegebenes Programm haken → „Hinzufügen“ → unter „Auf dem Mess-PC“ stehen beide Programme in einer Bereitstellung
 3. Am Mess-PC: Agent legt das neue Programm beim nächsten Abgleich ab, das erste bleibt unverändert; „Fertig“ räumt danach beide ab
 
+**2.31.1 – Pausenprüfung ab „Pause ab“ + Puffer (#393).** Keine Migration. Bereits berechnete Tage ändern sich nicht von selbst.
+1. Klicktest: Urlaub & Arbeitszeit → Verwaltung → Einstellungen → Zeiterfassung → Zeitmodell bearbeiten: Feld heißt „Puffer (Min)“, Liste zeigt „ab 6.0h (+15min Puffer)“
+2. Den Samstag 05.12.2026 des betroffenen Mitarbeiters neu berechnen (ID einsetzen) → „Pause zu kurz“ ist weg:
+   ```bash
+   docker exec mds-backend-1 node -e "require('./src/controllers/timeEntriesController').updateDailySummary(<user_id>, new Date('2026-12-05T12:00:00')).then(() => process.exit(0), e => { console.error(e); process.exit(1); })"
+   ```
+
 ---
 
 ## Erledigt: Release 2.31.0 (02.12.2026)
