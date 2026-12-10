@@ -7,6 +7,8 @@ import { useTimeTrackingStore } from '../../stores/timeTrackingStore';
 import { useAuthStore } from '../../stores/authStore';
 import axios from '../../utils/axios';
 import SelfCorrectionModal from './SelfCorrectionModal';
+import { IntervalLine, TimelineSummary } from './DayTimelineParts';
+import { dayTimeline } from '../../utils/dayTimeline';
 
 const WEEKDAYS = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
 const MONTHS = [
@@ -693,11 +695,13 @@ function DayEntries({ entries, labels, colors }) {
   }
 
   const sorted = [...entries].sort((a, b) => new Date(a.timestamp) - new Date(b.timestamp));
+  const timeline = dayTimeline(sorted);
 
   return (
     <div className="px-6 py-3 space-y-1">
-      {sorted.map(entry => (
-        <div key={entry.id} className="flex items-center gap-3 py-1.5 px-3 bg-gray-100 dark:bg-gray-700/50 rounded-lg">
+      {sorted.map((entry, index) => (
+        <React.Fragment key={entry.id}>
+        <div className="flex items-center gap-3 py-1.5 px-3 bg-gray-100 dark:bg-gray-700/50 rounded-lg">
           <span className="text-sm font-mono text-gray-900 dark:text-white">
             {new Date(entry.timestamp).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })}
           </span>
@@ -713,7 +717,10 @@ function DayEntries({ entries, labels, colors }) {
             ({entry.source === 'web' ? 'Web' : entry.source === 'terminal' ? 'Terminal' : entry.source === 'self_correction' ? 'Selbst-Korrektur' : entry.source === 'correction' ? 'Admin-Korrektur' : entry.source})
           </span>
         </div>
+        <IntervalLine interval={timeline.intervals[index]} />
+        </React.Fragment>
       ))}
+      <TimelineSummary timeline={timeline} />
     </div>
   );
 }
