@@ -271,6 +271,13 @@ Hintergrund: „Pause zu kurz“ und „Zu lange ohne Pause“ lassen sich nicht
 - [ ] Altbestand: einmalig Pausenmeldungen bis Datum X sammelweise quittieren, gemeinsame Pflicht-Notiz (z. B. „Altbestand vor Einführung der Quittierung“) – in Produktion ca. 200 Tage seit 03/2026
 - Bezug: Offene Fixes „Zeitmodell ändern rechnet alte Tage nicht neu“
 
+### 📋 Zeiterfassung: weitere Prüfungen nach ArbZG
+Wunsch Nutzer 10.12.2026 (Befund an einem Tag mit 11:22 Arbeitszeit und 6:11 am Stück)
+- [ ] **Höchstarbeitszeit (§ 3):** Meldung, wenn die Arbeitszeit eines Tages über 10 h liegt (Grenze im Zeitmodell, Standard 600 min, abschaltbar – Tarifverträge erlauben Abweichungen)
+- [ ] **Pause gestaffelt (§ 4):** über 9 h Arbeitszeit 45 min statt 30 min – zweite Stufe im Zeitmodell (z. B. „ab 9 h → 45 min“), heute prüft `break_short` immer gegen die eine Mindestpause
+- Ideen: Ruhezeit 11 h zwischen zwei Arbeitstagen (§ 5); strengere Grenzen für Jugendliche (JArbSchG: ab 4,5 h 30 min, ab 6 h 60 min) über ein eigenes Zeitmodell
+- Hinweise: neue Meldungen sind wie die Pausenmeldungen nicht korrigierbar → beim Quittieren (Punkt oben) mit berücksichtigen; Texte in `missingEntryLabels.js`
+
 ### 📋 Ballooning: Zeichnung stempeln, Prüfplan, FAI, Messwerte
 Wunsch Nutzer 12.11.2026 – Spec: [docs/superpowers/specs/2026-11-12-ballooning-design.md](docs/superpowers/specs/2026-11-12-ballooning-design.md) (Entwurf zur Freigabe)
 - [ ] Stufe 1: Zeichnung stempeln (Ballons, Parser für Zeichnungsschreibweise, Entwurf/Freigabe der Nummern, Kundennummern, gestempeltes PDF, Merkmalsliste)

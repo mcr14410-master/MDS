@@ -352,7 +352,7 @@ const setRegion = (region) =>
     assert.equal(d.fehlt, false);
   });
 
-  console.log('Pausenprüfung: nicht länger als 6 h am Stück (ArbZG § 4 Satz 3, Grenze „Pause ab“ + Toleranz = 6:05)');
+  console.log('Pausenprüfung: nicht länger als 6 h am Stück (ArbZG § 4 Satz 3, Grenze „Pause ab“ + Puffer = 6:15)');
   const fehltTypen = async (blocks, extra) => {
     const u = await createUser('2026-11-01', pausenModell);
     for (const [from, to] of blocks) await stamp(u, '2026-11-13', from, to);
@@ -366,14 +366,17 @@ const setRegion = (region) =>
     const t = await fehltTypen([['07:03', '14:20'], ['17:46', '18:10'], ['20:30', '21:29']]);
     assert.deepEqual(t, ['block_too_long']);
   });
-  await test('07:07–13:09, 20:50–21:28 (6:02 am Stück, in der Toleranz) → keine Meldung', async () => {
+  await test('07:07–13:09, 20:50–21:28 (6:02 am Stück, unter 6:15) → keine Meldung', async () => {
     assert.deepEqual(await fehltTypen([['07:07', '13:09'], ['20:50', '21:28']]), []);
   });
   await test('Fr 07:00–13:10 durchgehend (6:10, unter „Pause ab“ + Puffer 6:15) → keine Meldung', async () => {
     assert.deepEqual(await fehltTypen([['07:00', '13:10']]), []);
   });
-  await test('07:00–13:10, 13:40–14:00 (Tag 6:30, Pause 30 min, aber 6:10 am Stück) → zu lange ohne Pause', async () => {
-    assert.deepEqual(await fehltTypen([['07:00', '13:10'], ['13:40', '14:00']]), ['block_too_long']);
+  await test('07:00–13:10, 13:40–14:00 (Tag 6:30, Pause 30 min, 6:10 am Stück) → keine Meldung', async () => {
+    assert.deepEqual(await fehltTypen([['07:00', '13:10'], ['13:40', '14:00']]), []);
+  });
+  await test('07:00–13:16, 13:46–15:00 (Pause 30 min, aber 6:16 am Stück) → zu lange ohne Pause', async () => {
+    assert.deepEqual(await fehltTypen([['07:00', '13:16'], ['13:46', '15:00']]), ['block_too_long']);
   });
   await test('Lücke 10 min teilt den Block nicht: 07:00–11:00, 11:10–14:00, 14:30–15:00', async () => {
     assert.deepEqual(await fehltTypen([['07:00', '11:00'], ['11:10', '14:00'], ['14:30', '15:00']]), ['block_too_long']);
@@ -405,6 +408,19 @@ const setRegion = (region) =>
   await test('Mo (Soll 8 h) 07:00–11:00, 11:20–15:34 (Tag 8:14, Pause 20 min) → Pause zu kurz', async () => {
     assert.deepEqual(await fehltTypenAm(pausenModell, '2026-11-16', [['07:00', '11:00'], ['11:20', '15:34']]),
       ['break_short']);
+  });
+  await test('Mi (Soll 8 h) 06:31–12:42, Pause bis 13:11, bis 17:22, 20:05–21:05 (6:11 am Stück, Tag 11:51) → keine Meldung', async () => {
+    const u = await createUser('2026-11-01', pausenModell);
+    await stamp(u, '2026-11-18', '06:31', '17:22');
+    await stamp(u, '2026-11-18', '20:05', '21:05');
+    await pool.query(`
+      INSERT INTO time_entries (user_id, entry_type, timestamp, source) VALUES
+      ($1, 'break_start', '2026-11-18 12:42'::timestamp AT TIME ZONE 'Europe/Berlin', 'test'),
+      ($1, 'break_end',   '2026-11-18 13:11'::timestamp AT TIME ZONE 'Europe/Berlin', 'test')`, [u]);
+    await recalc(u, '2026-11-18');
+    const r = await pool.query(`SELECT missing_entry_types FROM time_daily_summary
+                                WHERE user_id = $1 AND date = '2026-11-18'`, [u]);
+    assert.deepEqual(r.rows[0].missing_entry_types || [], []);
   });
   await test('Puffer 0 und Toleranz 0 werden als 0 gerechnet: Fr 07:00–13:03 → beide Meldungen', async () => {
     const strengesModell = await createModel('Test Pause ohne Puffer', [480, 480, 480, 480, 360, 0, 0]);

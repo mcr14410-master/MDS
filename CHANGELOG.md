@@ -15,6 +15,15 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 ## [Unreleased]
 
+### Für Anwender
+- „Zu lange ohne Pause“ meldet sich jetzt erst ab 6 Stunden plus Puffer am Stück (bei uns 6:15), also mit derselben Grenze wie die Pausenpflicht für den ganzen Tag. Bisher galt am Stück eine engere Grenze von 6:05, sodass ein langer Tag mit 6:11 am Stück gemeldet wurde, ein kurzer Tag mit 6:10 aber nicht.
+
+### Fixed
+- Zeiterfassung: `block_too_long` vergleicht den längsten Block mit „Pause ab“ + Puffer statt „Pause ab“ + Toleranz (`computeDailySummary`). Die Toleranz gilt nur noch für die Länge der Pause (`break_short`), wie im Hilfetext beschrieben
+
+### Changed
+- Zeitmodell-Formular: Hilfetext zum Puffer „Erlaubte Überschreitung von „Pause ab“ – für den Tag und am Stück“
+
 ---
 
 ## [2.31.1] - 2026-12-09 - Pausenprüfung mit Puffer

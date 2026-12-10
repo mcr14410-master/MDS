@@ -1084,8 +1084,9 @@ async function computeDailySummary(userId, date, options = {}) {
     if (pausePflicht && pauseGesamt < (minBreak - breakTolerance)) {
       missingTypes.push('break_short');
     }
-    // Nicht länger als „Pause ab“ (+ Toleranz) am Stück ohne Ruhepause – gleiche Bedingung wie oben
-    if (pausePflicht && dayStats.longest_block_minutes > breakThreshold + breakTolerance) {
+    // Nicht länger als „Pause ab“ + Puffer am Stück ohne Ruhepause – gleiche Grenze wie die Pausenpflicht;
+    // die Toleranz gilt nur für die Länge der Pause
+    if (pausePflicht && dayStats.longest_block_minutes > breakThreshold + breakBuffer) {
       missingTypes.push('block_too_long');
     }
   }
