@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, Fragment } from 'react';
 import { useParams, useNavigate, useSearchParams } from 'react-router-dom';
 import {
   ArrowLeft, ChevronLeft, ChevronRight, Clock, Calendar,
@@ -10,6 +10,8 @@ import CorrectionModal from '../components/timeTracking/CorrectionModal';
 import EditEntryModal from '../components/timeTracking/EditEntryModal';
 import DayEditModal from '../components/timeTracking/DayEditModal';
 import { missingEntryText } from '../utils/missingEntryLabels';
+import { dayTimeline } from '../utils/dayTimeline';
+import { IntervalLine, TimelineSummary } from '../components/timeTracking/DayTimelineParts';
 
 const MONTH_NAMES = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni',
   'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
@@ -72,6 +74,9 @@ export default function TimeTrackingUserDetailPage() {
   const [balance, setBalance] = useState(null);
   const [expandedDay, setExpandedDay] = useState(null);
   const [dayEntries, setDayEntries] = useState([]);
+  // Buchungen des aufgeklappten Tages in Zeitfolge, dazu die Abschnitte dazwischen
+  const sortedEntries = [...dayEntries].sort((a, b) => new Date(a.timestamp) - new Date(b.timestamp));
+  const timeline = dayTimeline(sortedEntries);
   const [loading, setLoading] = useState(true);
 
   // Modals
@@ -556,9 +561,9 @@ export default function TimeTrackingUserDetailPage() {
                                 <p className="text-sm text-gray-500 py-2">Keine Buchungen</p>
                               ) : (
                                 <div className="space-y-1">
-                                  {dayEntries.sort((a, b) => new Date(a.timestamp) - new Date(b.timestamp)).map(entry => (
+                                  {sortedEntries.map((entry, index) => (
+                                    <Fragment key={entry.id}>
                                     <div
-                                      key={entry.id}
                                       className="flex items-center justify-between py-1.5 px-3 bg-gray-100 dark:bg-gray-700/50 rounded-lg"
                                     >
                                       <div className="flex items-center gap-3">
@@ -599,7 +604,10 @@ export default function TimeTrackingUserDetailPage() {
                                         </button>
                                       </div>
                                     </div>
+                                    <IntervalLine interval={timeline.intervals[index]} />
+                                    </Fragment>
                                   ))}
+                                  <TimelineSummary timeline={timeline} />
                                 </div>
                               )}
                             </div>

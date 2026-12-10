@@ -15,6 +15,9 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 ## [Unreleased]
 
+### Added
+- Zeiterfassung: Aufgeklappte Tage zeigen zwischen den Buchungen die Abschnitte (Arbeit, Pause, abwesend) mit Dauer, bei Lücken und Pausen unter 15 min mit Hinweis. Darunter stehen der längste Block am Stück und die Pause, mit der die Pausenprüfung rechnet. Gilt für die Verwaltung (Mitarbeiter-Detail) und „Meine Zeiterfassung“ (Woche, Monat). Berechnet im Frontend mit denselben Regeln wie die Tagesberechnung (`utils/dayTimeline.js`, Anzeige `DayTimelineParts.jsx`)
+
 ---
 
 ## [2.31.2] - 2026-12-10 - Pausenprüfung am Stück mit Puffer
