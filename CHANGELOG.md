@@ -15,6 +15,13 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 ## [Unreleased]
 
+---
+
+## [2.32.0] - 2026-12-10 - Abschnitte zwischen den Buchungen
+
+### Für Anwender
+- Wenn du einen Tag in der Zeiterfassung aufklappst, steht jetzt zwischen den Buchungen, wie lange du gearbeitet hast, wie lange die Pause war und wie lange du zwischen Gehen und Kommen weg warst. Darunter siehst du den längsten Block am Stück und die Pause, mit der das MDS die Pausenregeln prüft. So ist nachvollziehbar, warum ein Tag „Pause zu kurz“ oder „Zu lange ohne Pause“ meldet – oder eben nicht.
+
 ### Added
 - Zeiterfassung: Aufgeklappte Tage zeigen zwischen den Buchungen die Abschnitte (Arbeit, Pause, abwesend) mit Dauer, bei Lücken und Pausen unter 15 min mit Hinweis. Darunter stehen der längste Block am Stück und die Pause, mit der die Pausenprüfung rechnet. Gilt für die Verwaltung (Mitarbeiter-Detail) und „Meine Zeiterfassung“ (Woche, Monat). Berechnet im Frontend mit denselben Regeln wie die Tagesberechnung (`utils/dayTimeline.js`, Anzeige `DayTimelineParts.jsx`)
 
