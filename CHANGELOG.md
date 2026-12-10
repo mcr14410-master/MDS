@@ -15,6 +15,10 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 ## [Unreleased]
 
+---
+
+## [2.31.2] - 2026-12-10 - Pausenprüfung am Stück mit Puffer
+
 ### Für Anwender
 - „Zu lange ohne Pause“ meldet sich jetzt erst ab 6 Stunden plus Puffer am Stück (bei uns 6:15), also mit derselben Grenze wie die Pausenpflicht für den ganzen Tag. Bisher galt am Stück eine engere Grenze von 6:05, sodass ein langer Tag mit 6:11 am Stück gemeldet wurde, ein kurzer Tag mit 6:10 aber nicht.
 
