@@ -53,11 +53,11 @@ Hier Prüfpunkte sammeln, die beim nächsten Deploy zusätzlich anfallen (Migrat
 2. Weiteres freigegebenes Programm haken → „Hinzufügen“ → unter „Auf dem Mess-PC“ stehen beide Programme in einer Bereitstellung
 3. Am Mess-PC: Agent legt das neue Programm beim nächsten Abgleich ab, das erste bleibt unverändert; „Fertig“ räumt danach beide ab
 
-**2.31.2 – „Zu lange ohne Pause“ ab „Pause ab“ + Puffer (#397).** Keine Migration. Bereits berechnete Tage ändern sich nicht von selbst.
-1. Den Mi 25.11.2026 des betroffenen Mitarbeiters (6:11 am Stück, Pause genommen) neu berechnen (ID einsetzen) → „Zu lange ohne Pause“ ist weg:
-   ```bash
-   docker exec mds-backend-1 node -e "require('./src/controllers/timeEntriesController').updateDailySummary(<user_id>, new Date('2026-11-25T12:00:00')).then(() => process.exit(0), e => { console.error(e); process.exit(1); })"
-   ```
+---
+
+## Erledigt: Release 2.31.2 (10.12.2026)
+
+„Zu lange ohne Pause“ erst ab „Pause ab“ + Puffer statt + Toleranz (#397). Keine Migration. Deploy grün, Tag `v2.31.2`. Mi 25.11.2026 (6:11 am Stück, Pause genommen) per `updateDailySummary` neu berechnet → ohne Meldung. Ältere Tage nicht neu berechnet (Abgleich vorab: 36 Meldungen fielen weg, keine käme dazu).
 
 ---
 
