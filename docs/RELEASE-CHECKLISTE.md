@@ -53,9 +53,11 @@ Hier Prüfpunkte sammeln, die beim nächsten Deploy zusätzlich anfallen (Migrat
 2. Weiteres freigegebenes Programm haken → „Hinzufügen“ → unter „Auf dem Mess-PC“ stehen beide Programme in einer Bereitstellung
 3. Am Mess-PC: Agent legt das neue Programm beim nächsten Abgleich ab, das erste bleibt unverändert; „Fertig“ räumt danach beide ab
 
-**2.32.0 – Abschnitte zwischen den Buchungen (#400).** Keine Migration, nur Frontend.
-1. Klicktest: Urlaub & Arbeitszeit → Verwaltung → Mitarbeiter → Tag aufklappen → zwischen den Buchungen stehen Arbeit/Pause/abwesend mit Dauer, darunter „Längster Block am Stück“ und „Pause für die Prüfung“
-2. Klicktest: Meine Zeiterfassung → Monat → Tag aufklappen → dieselbe Aufschlüsselung
+---
+
+## Erledigt: Release 2.32.0 (10.12.2026)
+
+Abschnitte zwischen den Buchungen (Arbeit, Pause, abwesend) mit längstem Block und Pause für die Prüfung (#400). Keine Migration, nur Frontend. Deploy grün, Tag `v2.32.0`. Klicktests Verwaltung und „Meine Zeiterfassung“ grün.
 
 ---
 
