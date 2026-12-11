@@ -14,6 +14,23 @@
 
 const pool = require('../config/db');
 
+// Optionale Textfelder: leer (auch nur Leerzeichen) → NULL. Sonst landet '' in der Datenbank, und die
+// eindeutige Lieferantennummer lässt nur einen einzigen Lieferanten ohne Nummer zu.
+const OPTIONAL_TEXT_FIELDS = [
+  'supplier_code', 'contact_person', 'email', 'phone', 'fax', 'website',
+  'address_line1', 'address_line2', 'postal_code', 'city', 'country',
+  'tax_id', 'payment_terms', 'notes'
+];
+
+function normalizeSupplierBody(body) {
+  const data = { ...body };
+  for (const field of OPTIONAL_TEXT_FIELDS) {
+    if (typeof data[field] === 'string' && data[field].trim() === '') data[field] = null;
+  }
+  if (typeof data.currency === 'string' && data.currency.trim() === '') data.currency = 'EUR';
+  return data;
+}
+
 /**
  * GET /api/suppliers
  * Get all suppliers with optional filters
@@ -156,13 +173,13 @@ exports.createSupplier = async (req, res) => {
       is_preferred,
       is_active,
       notes
-    } = req.body;
+    } = normalizeSupplierBody(req.body);
 
     // Validation
     if (!name) {
       return res.status(400).json({
         success: false,
-        message: 'Supplier name is required'
+        message: 'Lieferantenname ist erforderlich'
       });
     }
 
@@ -175,7 +192,7 @@ exports.createSupplier = async (req, res) => {
     if (checkName.rows.length > 0) {
       return res.status(400).json({
         success: false,
-        message: 'Supplier with this name already exists'
+        message: 'Es gibt bereits einen Lieferanten mit diesem Namen'
       });
     }
 
@@ -189,7 +206,7 @@ exports.createSupplier = async (req, res) => {
       if (checkCode.rows.length > 0) {
         return res.status(400).json({
           success: false,
-          message: 'Supplier with this code already exists'
+          message: 'Es gibt bereits einen Lieferanten mit dieser Lieferantennummer'
         });
       }
     }
@@ -199,7 +216,7 @@ exports.createSupplier = async (req, res) => {
       if (rating < 1 || rating > 5) {
         return res.status(400).json({
           success: false,
-          message: 'Rating must be between 1 and 5'
+          message: 'Die Bewertung muss zwischen 1 und 5 liegen'
         });
       }
     }
@@ -284,7 +301,7 @@ exports.updateSupplier = async (req, res) => {
       is_preferred,
       is_active,
       notes
-    } = req.body;
+    } = normalizeSupplierBody(req.body);
 
     // Check if supplier exists
     const checkExisting = await pool.query(
@@ -311,7 +328,7 @@ exports.updateSupplier = async (req, res) => {
       if (checkName.rows.length > 0) {
         return res.status(400).json({
           success: false,
-          message: 'Supplier with this name already exists'
+          message: 'Es gibt bereits einen Lieferanten mit diesem Namen'
         });
       }
     }
@@ -326,7 +343,7 @@ exports.updateSupplier = async (req, res) => {
       if (checkCode.rows.length > 0) {
         return res.status(400).json({
           success: false,
-          message: 'Supplier with this code already exists'
+          message: 'Es gibt bereits einen Lieferanten mit dieser Lieferantennummer'
         });
       }
     }
@@ -336,7 +353,7 @@ exports.updateSupplier = async (req, res) => {
       if (rating < 1 || rating > 5) {
         return res.status(400).json({
           success: false,
-          message: 'Rating must be between 1 and 5'
+          message: 'Die Bewertung muss zwischen 1 und 5 liegen'
         });
       }
     }
