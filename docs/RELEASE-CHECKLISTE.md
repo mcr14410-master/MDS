@@ -53,12 +53,11 @@ Hier Prüfpunkte sammeln, die beim nächsten Deploy zusätzlich anfallen (Migrat
 2. Weiteres freigegebenes Programm haken → „Hinzufügen“ → unter „Auf dem Mess-PC“ stehen beide Programme in einer Bereitstellung
 3. Am Mess-PC: Agent legt das neue Programm beim nächsten Abgleich ab, das erste bleibt unverändert; „Fertig“ räumt danach beide ab
 
-**2.32.1 – Lieferanten ohne Nummer (#403).** Migration `1737000130000` (leere Lieferantennummer → NULL).
-1. Nach dem Deploy prüfen, dass keine leere Nummer mehr übrig ist (erwartet `0`):
-   ```bash
-   docker exec mds-db-1 psql -U mds -d mds -Atc "SELECT count(*) FROM suppliers WHERE trim(supplier_code) = '';"
-   ```
-2. Klicktest: neuen Lieferanten ohne Lieferantennummer anlegen und einen bestehenden ohne Nummer speichern → beides ohne Fehler
+---
+
+## Erledigt: Release 2.32.1 (11.12.2026)
+
+Lieferanten ohne Nummer: leere Felder als NULL, Meldungen auf Deutsch (#403). Migration `1737000130000` (1 leere Lieferantennummer → NULL). Deploy grün, Tag `v2.32.1`. Kontrollabfrage `0`, Klicktests Anlegen und Speichern ohne Nummer grün.
 
 ---
 
