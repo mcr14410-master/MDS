@@ -15,6 +15,13 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 ## [Unreleased]
 
+---
+
+## [2.32.1] - 2026-12-11 - Lieferanten ohne Nummer
+
+### Für Anwender
+- Lieferanten ohne Lieferantennummer lassen sich wieder anlegen und speichern. Bisher kam dabei manchmal eine Fehlermeldung, sobald es schon einen anderen Lieferanten ohne Nummer gab. Hinweise im Lieferanten-Formular, etwa bei einem schon vergebenen Namen, erscheinen jetzt auf Deutsch.
+
 ### Fixed
 - Lieferanten: Anlegen und Aktualisieren ohne Lieferantennummer scheiterte, sobald ein anderer Lieferant ohne Nummer existierte – das Formular speicherte '' und `supplier_code` ist eindeutig. Leere optionale Textfelder werden jetzt als NULL gespeichert (`suppliersController`), Migration `1737000130000` setzt vorhandene '' auf NULL
 
