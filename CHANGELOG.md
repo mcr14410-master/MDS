@@ -15,6 +15,12 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 ## [Unreleased]
 
+### Fixed
+- Lieferanten: Anlegen und Aktualisieren ohne Lieferantennummer scheiterte, sobald ein anderer Lieferant ohne Nummer existierte – das Formular speicherte '' und `supplier_code` ist eindeutig. Leere optionale Textfelder werden jetzt als NULL gespeichert (`suppliersController`), Migration `1737000130000` setzt vorhandene '' auf NULL
+
+### Changed
+- Lieferanten: Prüfmeldungen (Name fehlt, Name/Nummer schon vergeben, Bewertung 1–5) auf Deutsch
+
 ---
 
 ## [2.32.0] - 2026-12-10 - Abschnitte zwischen den Buchungen
