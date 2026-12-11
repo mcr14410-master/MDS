@@ -53,7 +53,7 @@ Hier Prüfpunkte sammeln, die beim nächsten Deploy zusätzlich anfallen (Migrat
 2. Weiteres freigegebenes Programm haken → „Hinzufügen“ → unter „Auf dem Mess-PC“ stehen beide Programme in einer Bereitstellung
 3. Am Mess-PC: Agent legt das neue Programm beim nächsten Abgleich ab, das erste bleibt unverändert; „Fertig“ räumt danach beide ab
 
-**Lieferanten ohne Nummer (#403).** Migration `1737000130000` (leere Lieferantennummer → NULL).
+**2.32.1 – Lieferanten ohne Nummer (#403).** Migration `1737000130000` (leere Lieferantennummer → NULL).
 1. Nach dem Deploy prüfen, dass keine leere Nummer mehr übrig ist (erwartet `0`):
    ```bash
    docker exec mds-db-1 psql -U mds -d mds -Atc "SELECT count(*) FROM suppliers WHERE trim(supplier_code) = '';"
