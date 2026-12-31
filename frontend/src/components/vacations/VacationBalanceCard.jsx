@@ -3,7 +3,8 @@ import { Pencil } from 'lucide-react';
 export default function VacationBalanceCard({ balance, onClick }) {
   const { display_name, total_days, carried_over, remaining_days, taken_days, approved_days, pending_days } = balance;
 
-  const available = parseFloat(total_days) + parseFloat(carried_over || 0);
+  const carried = parseFloat(carried_over) || 0;
+  const available = parseFloat(total_days) + carried;
   const taken = parseFloat(taken_days || 0);
   const approved = parseFloat(approved_days || 0);
   const pending = parseFloat(pending_days || 0);
@@ -101,13 +102,15 @@ export default function VacationBalanceCard({ balance, onClick }) {
           <div className="text-center">
             <div className="text-gray-400 dark:text-gray-500">Gesamt</div>
             <div className="font-medium text-gray-700 dark:text-gray-300 whitespace-nowrap">
-              {total_days}{carried_over > 0 ? `+${carried_over}` : ''}
+              {parseFloat(total_days) || 0}
+              {carried > 0 && `+${carried}`}
+              {carried < 0 && <span className="text-red-600 dark:text-red-400">−{Math.abs(carried)}</span>}
             </div>
           </div>
           <div className="text-center">
             <div className="text-gray-400 dark:text-gray-500">Rest</div>
             <div className={`text-lg font-bold ${colorClasses[color].text}`}>
-              {remaining_days}
+              {parseFloat(remaining_days) || 0}
             </div>
           </div>
         </div>

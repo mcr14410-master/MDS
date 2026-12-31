@@ -15,6 +15,12 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 ## [Unreleased]
 
+### Für Anwender
+- In der Urlaubsverwaltung steht ein negativer Übertrag aus dem Vorjahr jetzt sichtbar (rot) im Urlaubskonto. Bisher fehlte die Zeile, und der verfügbare Urlaub war ohne erkennbaren Grund kleiner als der Jahresanspruch.
+
+### Fixed
+- Urlaub: negativer Übertrag (`carried_over` < 0) wurde im Detailfenster (`VacationDetailModal`) und in der Kachel „Resturlaub“ (`VacationBalanceCard`) ausgeblendet; jetzt mit Vorzeichen, negativ in Rot. Kachel zeigt Anspruch und Rest ohne „.00“ (halbe Tage weiter als .5)
+
 ---
 
 ## [2.32.1] - 2026-12-11 - Lieferanten ohne Nummer

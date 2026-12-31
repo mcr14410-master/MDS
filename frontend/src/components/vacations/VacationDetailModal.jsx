@@ -185,10 +185,13 @@ export default function VacationDetailModal({ balance, year, onClose, onEdit }) 
                 <span className="text-gray-500 dark:text-gray-400">Jahresanspruch</span>
                 <span className="font-medium text-gray-900 dark:text-white">{total} Tage</span>
               </div>
-              {carried > 0 && (
+              {carried !== 0 && (
                 <div className="flex justify-between text-sm">
                   <span className="text-gray-500 dark:text-gray-400">Übertrag Vorjahr</span>
-                  <span className="font-medium text-gray-900 dark:text-white">+{carried} Tage</span>
+                  {/* Negativ: im Vorjahr mehr genommen als verfügbar */}
+                  <span className={`font-medium ${carried < 0 ? 'text-red-600 dark:text-red-400' : 'text-gray-900 dark:text-white'}`}>
+                    {carried > 0 ? '+' : '−'}{Math.abs(carried)} Tage
+                  </span>
                 </div>
               )}
               {adjustment !== 0 && (
