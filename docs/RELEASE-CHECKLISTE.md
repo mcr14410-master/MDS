@@ -42,11 +42,8 @@ Details zum Deploy-Script: [DEPLOYMENT.md](../DEPLOYMENT.md).
 
 Hier Prüfpunkte sammeln, die beim nächsten Deploy zusätzlich anfallen (Migrationen, Datenkorrekturen, Klicktests).
 
-**2.29.0 – Fehlbuchungs-Texte (#379), Vorschaubild als PNG (#384), Bauteil auf dem Mess-PC (#385).** Keine Migration.
-1. Klicktest: Urlaub & Arbeitszeit → Verwaltung → Reiter Fehlbuchungen und Übersicht zeigen dieselben Texte wie die Monatsübersicht (z. B. „Gehen fehlt“, „Zu lange ohne Pause“)
-2. Klicktest: neues Messprogramm oder neue Version mit `.png`-Vorschau (Name wie die `.prg`) hochladen → Datei erscheint als „Vorschaubild (PC-DMIS, .jpg/.png)“; eine `.png` mit anderem Namen wird mit Hinweis aussortiert
-3. Klicktest: Messprogramme → „Auf dem Mess-PC“ zeigt unter der Kopfzeile Bezeichnung und Kunden-Zeichnungsnr.
-4. Hinweis: Liegt das Vorschaubild schon von Hand im Programmordner (z. B. 10154-00008, bisher „fremd“), meldet der Agent nach dem Hochladen ins MDS bei der nächsten Bereitstellung womöglich einen Konflikt – die Datei am Mess-PC einmal weglassen
+**Negativer Urlaubsübertrag (#408).** Keine Migration, nur Frontend.
+1. Klicktest: Urlaub & Arbeitszeit → Verwaltung → Urlaub → Resturlaub 2027: Kachel eines Mitarbeiters mit negativem Übertrag zeigt „30−2“ (−2 rot), Detailfenster die Zeile „Übertrag Vorjahr −2 Tage“; Anspruch und Rest ohne „.00“
 
 ---
 
@@ -83,6 +80,12 @@ Excel-Protokollvorlage als `.xlsm` (#390). Keine Migration, keine Agent-Änderun
 ## Erledigt: Release 2.30.0 (19.11.2026, Klicktests 17.12.2026)
 
 Messprogramme zu offener Bereitstellung hinzufügen (#387). Keine Migration, keine Agent-Änderung. Tag `v2.30.0`. Klicktests grün: Programm zu bestehender Bereitstellung hinzugefügt, Agent legt es am Mess-PC ab, „Fertig“ räumt beide ab. Die Punkte zu 2.29.0 stehen weiter unter „Nächstes Release“.
+
+---
+
+## Erledigt: Release 2.29.0 (19.11.2026, Klicktests 31.12.2026)
+
+Fehlbuchungs-Texte (#379), Vorschaubild als PNG (#384), Bauteil auf dem Mess-PC (#385). Keine Migration. Tag `v2.29.0`. Klicktests grün: Fehlbuchungen/Übersicht mit denselben Texten wie die Monatsübersicht, `.png`-Vorschau beim Hochladen erkannt (abweichender Name aussortiert), „Auf dem Mess-PC“ mit Bezeichnung und Kunden-Zeichnungsnr.
 
 ---
 
